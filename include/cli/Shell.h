@@ -3,11 +3,11 @@
 #include "cli/CommandParser.h"
 
 class Shell {
-    FileSystem* fs;
+    FileSystem& fs;
     CommandParser parser;
     bool running;
 
 public:
-    Shell(FileSystem* fs);
+    Shell(FileSystem& fs);
     void run();
 };

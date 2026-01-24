@@ -6,14 +6,14 @@ RecycleBin::~RecycleBin() {
     empty();
 }
 
-void RecycleBin::addItem(FileSystemItem* item) {
-    items.push_back(item);
+void RecycleBin::addItem(std::unique_ptr<FileSystemItem> item) {
+    items.push_back(std::move(item));
 }
 
-FileSystemItem* RecycleBin::restoreItem(const std::string& name) {
+std::unique_ptr<FileSystemItem> RecycleBin::restoreItem(const std::string& name) {
     for (auto it = items.begin(); it != items.end(); ++it) {
         if ((*it)->getName() == name) {
-            FileSystemItem* item = *it;
+            auto item = std::move(*it);
             items.erase(it);
             return item;
         }
@@ -22,15 +22,12 @@ FileSystemItem* RecycleBin::restoreItem(const std::string& name) {
 }
 
 void RecycleBin::empty() {
-    for (auto item : items) {
-        delete item;
-    }
     items.clear();
 }
 
 void RecycleBin::print() const {
     std::cout << "Recycle Bin:\n";
-    for (auto item : items) {
+    for (const auto& item : items) {
         std::cout << " - " << item->getName() << "\n";
     }
 }

@@ -7,15 +7,15 @@
 class FileSystemItem {
 protected:
     std::string name;
-    User* owner;
+    std::reference_wrapper<const User> owner;
     Permission permission;
 
 public:
-    FileSystemItem(std::string n, User* u);
+    FileSystemItem(std::string n, const User& u);
     virtual ~FileSystemItem() = default;
 
     std::string getName() const;
-    User* getOwner() const;
+    const User& getOwner() const;
     Permission getPermission() const;
 
     virtual int getSize() const = 0;

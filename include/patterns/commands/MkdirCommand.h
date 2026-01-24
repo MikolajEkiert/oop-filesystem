@@ -4,13 +4,13 @@
 #include <string>
 
 class MkdirCommand : public Command {
-    FileSystem* fs;
+    FileSystem& fs;
     std::string dirName;
     Directory* createdDir;
     Directory* parentDir;
 
 public:
-    MkdirCommand(FileSystem* fs, std::string name);
+    MkdirCommand(FileSystem& fs, std::string name);
     void execute() override;
     void undo() override;
 };

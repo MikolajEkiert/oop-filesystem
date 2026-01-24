@@ -1,14 +1,14 @@
 #include "core/FileSystemItem.h"
 
-FileSystemItem::FileSystemItem(std::string n, User* u) 
+FileSystemItem::FileSystemItem(std::string n, const User& u) 
     : name(n), owner(u) {}
 
 std::string FileSystemItem::getName() const {
     return name;
 }
 
-User* FileSystemItem::getOwner() const {
-    return owner;
+const User& FileSystemItem::getOwner() const {
+    return owner.get();
 }
 
 Permission FileSystemItem::getPermission() const {

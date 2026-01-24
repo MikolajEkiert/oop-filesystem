@@ -4,13 +4,13 @@
 #include <string>
 
 class RemoveItemCommand : public Command {
-    FileSystem* fs;
+    FileSystem& fs;
     std::string itemName;
     FileSystemItem* item;
     Directory* parentDir;
 
 public:
-    RemoveItemCommand(FileSystem* fs, std::string name);
+    RemoveItemCommand(FileSystem& fs, std::string name);
     void execute() override;
     void undo() override;
 };

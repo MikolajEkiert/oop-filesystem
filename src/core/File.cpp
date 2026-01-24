@@ -1,7 +1,7 @@
 #include "core/File.h"
 #include <iostream>
 
-File::File(std::string n, User* u, int size) 
+File::File(std::string n, const User& u, int size) 
     : FileSystemItem(n, u), contentSize(size) {}
 
 int File::getSize() const {

@@ -3,5 +3,5 @@
 
 class DirectoryOnlyStrategy : public ListStrategy {
 public:
-    void list(std::vector<FileSystemItem*> items) override;
+    void list(const std::vector<FileSystemItem*>& items) const override;
 };

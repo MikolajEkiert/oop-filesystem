@@ -9,9 +9,9 @@
 #include <sstream>
 #include <iostream>
 
-CommandParser::CommandParser(FileSystem* fs) : fs(fs) {}
+CommandParser::CommandParser(FileSystem& fs) : fs(fs) {}
 
-Command* CommandParser::parse(const std::string& input) {
+std::unique_ptr<Command> CommandParser::parse(const std::string& input) {
     std::stringstream ss(input);
     std::string action;
     ss >> action;
@@ -20,31 +20,31 @@ Command* CommandParser::parse(const std::string& input) {
         std::string name;
         ss >> name;
         if (!name.empty())
-            return new MkdirCommand(fs, name);
+            return std::make_unique<MkdirCommand>(fs, name);
     } 
     else if (action == "touch") {
         std::string name;
         int size = 0;
         ss >> name >> size;
         if (!name.empty())
-            return new CreateFileCommand(fs, name, size);
+            return std::make_unique<CreateFileCommand>(fs, name, size);
     }
     else if (action == "rm") {
         std::string name;
         ss >> name;
         if (!name.empty())
-            return new RemoveItemCommand(fs, name);
+            return std::make_unique<RemoveItemCommand>(fs, name);
     }
     else if (action == "ls") {
         std::string func;
         ss >> func;
-        ListStrategy* strat = nullptr;
+        std::unique_ptr<ListStrategy> strat;
         
-        if (func == "--size") strat = new SortBySizeStrategy();
-        else if (func == "--dir") strat = new DirectoryOnlyStrategy();
-        else strat = new SortByNameStrategy();
+        if (func == "--size") strat = std::make_unique<SortBySizeStrategy>();
+        else if (func == "--dir") strat = std::make_unique<DirectoryOnlyStrategy>();
+        else strat = std::make_unique<SortByNameStrategy>();
         
-        return new LsCommand(fs, strat);
+        return std::make_unique<LsCommand>(fs, std::move(strat));
     }
 
     return nullptr;

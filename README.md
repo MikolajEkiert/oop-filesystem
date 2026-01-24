@@ -25,11 +25,14 @@ Symuluje system plików z obsługą użytkowników, uprawnień i historii polece
 ## Budowanie i uruchamianie
 
 ```bash
-mkdir build && cd build
+mkdir build
+cd build
 cmake ..
 make
 ./cpp_mini_filesystem
 ```
+
+Alternatywnie wsytarczy odpalic plik `run.sh`
 
 ## Dostępne komendy
 

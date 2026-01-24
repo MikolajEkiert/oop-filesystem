@@ -1,19 +1,18 @@
 #include "core/FileSystem.h"
 
-FileSystem::FileSystem() : root(nullptr), currentDirectory(nullptr), currentUser(nullptr), history(nullptr) {}
+FileSystem::FileSystem() 
+    : root(nullptr), currentDirectory(nullptr), currentUser(nullptr), history(nullptr) {}
 
-FileSystem::~FileSystem() {
-    delete root;
-}
+FileSystem::~FileSystem() {}
 
-void FileSystem::initialize(User* user) {
-    currentUser = user;
-    root = new Directory("/", currentUser);
-    currentDirectory = root;
+void FileSystem::initialize(const User& user) {
+    currentUser = &user;
+    root = std::make_unique<Directory>("/", user);
+    currentDirectory = root.get();
 }
 
 Directory* FileSystem::getRoot() const {
-    return root;
+    return root.get();
 }
 
 Directory* FileSystem::getCurrentDirectory() const {
@@ -28,14 +27,14 @@ RecycleBin& FileSystem::getRecycleBin() {
     return recycleBin;
 }
 
-User* FileSystem::getCurrentUser() const {
-    return currentUser;
+const User& FileSystem::getCurrentUser() const {
+    return *currentUser;
 }
 
-void FileSystem::setHistory(CommandHistory* h) {
-    history = h;
+void FileSystem::setHistory(std::unique_ptr<CommandHistory> h) {
+    history = std::move(h);
 }
 
 CommandHistory* FileSystem::getHistory() const {
-    return history;
+    return history.get();
 }

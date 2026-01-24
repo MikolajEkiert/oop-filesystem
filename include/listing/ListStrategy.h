@@ -5,5 +5,5 @@
 class ListStrategy {
 public:
     virtual ~ListStrategy() = default;
-    virtual void list(std::vector<FileSystemItem*> items) = 0;
+    virtual void list(const std::vector<FileSystemItem*>& items) const = 0;
 };

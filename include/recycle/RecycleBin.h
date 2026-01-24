@@ -1,14 +1,15 @@
 #pragma once
 #include <vector>
+#include <memory>
 #include "core/FileSystemItem.h"
 
 class RecycleBin {
-    std::vector<FileSystemItem*> items;
+    std::vector<std::unique_ptr<FileSystemItem>> items;
 
 public:
     ~RecycleBin();
-    void addItem(FileSystemItem* item);
-    FileSystemItem* restoreItem(const std::string& name);
+    void addItem(std::unique_ptr<FileSystemItem> item);
+    std::unique_ptr<FileSystemItem> restoreItem(const std::string& name);
     void empty();
     void print() const;
 };

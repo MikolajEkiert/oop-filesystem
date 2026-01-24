@@ -3,27 +3,28 @@
 #include "recycle/RecycleBin.h"
 #include "security/User.h"
 #include "patterns/CommandHistory.h"
+#include <memory>
 
 class FileSystem {
-    Directory* root;
+    std::unique_ptr<Directory> root;
     Directory* currentDirectory;
     RecycleBin recycleBin;
-    User* currentUser;
-    CommandHistory* history;
+    const User* currentUser;
+    std::unique_ptr<CommandHistory> history;
 
 public:
     FileSystem();
     ~FileSystem();
 
-    void initialize(User* user);
+    void initialize(const User& user);
     
     Directory* getRoot() const;
     Directory* getCurrentDirectory() const;
     void changeDirectory(Directory* dir);
     
     RecycleBin& getRecycleBin();
-    User* getCurrentUser() const;
+    const User& getCurrentUser() const;
     
-    void setHistory(CommandHistory* h);
+    void setHistory(std::unique_ptr<CommandHistory> h);
     CommandHistory* getHistory() const;
 };

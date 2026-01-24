@@ -1,16 +1,16 @@
 #include "patterns/commands/RemoveItemCommand.h"
 #include <iostream>
 
-RemoveItemCommand::RemoveItemCommand(FileSystem* fs, std::string name)
+RemoveItemCommand::RemoveItemCommand(FileSystem& fs, std::string name)
     : fs(fs), itemName(name), item(nullptr), parentDir(nullptr) {}
 
 void RemoveItemCommand::execute() {
-    parentDir = fs->getCurrentDirectory();
+    parentDir = fs.getCurrentDirectory();
     item = parentDir->findItem(itemName);
 
     if (item) {
-        parentDir->removeItem(item);
-        fs->getRecycleBin().addItem(item);
+        auto removed = parentDir->removeItem(item);
+        fs.getRecycleBin().addItem(std::move(removed));
         std::cout << "Item removed to recycle bin: " << itemName << "\n";
     } else {
         std::cout << "Item not found: " << itemName << "\n";
@@ -19,9 +19,9 @@ void RemoveItemCommand::execute() {
 
 void RemoveItemCommand::undo() {
     if (item && parentDir) {
-        FileSystemItem* restored = fs->getRecycleBin().restoreItem(item->getName());
+        auto restored = fs.getRecycleBin().restoreItem(item->getName());
         if (restored) {
-            parentDir->addItem(restored);
+            parentDir->addItem(std::move(restored));
             std::cout << "Undo: Item restored " << itemName << "\n";
         }
     }

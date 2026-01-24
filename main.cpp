@@ -7,12 +7,12 @@ int main() {
     User admin("admin", true);
     
     FileSystem fs;
-    fs.initialize(&admin);
+    fs.initialize(admin);
 
-    CommandHistory history;
-    fs.setHistory(&history);
+    auto history = std::make_unique<CommandHistory>();
+    fs.setHistory(std::move(history));
 
-    Shell shell(&fs);
+    Shell shell(fs);
     shell.run();
 
     return 0;

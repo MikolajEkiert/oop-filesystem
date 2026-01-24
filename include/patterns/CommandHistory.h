@@ -1,12 +1,13 @@
 #pragma once
-#include <vector> // using vector as stack
+#include <vector>
+#include <memory>
 #include "patterns/Command.h"
 
 class CommandHistory {
-    std::vector<Command*> history;
+    std::vector<std::unique_ptr<Command>> history;
 
 public:
-    void push(Command* cmd);
-    Command* pop();
+    void push(std::unique_ptr<Command> cmd);
+    std::unique_ptr<Command> pop();
     bool isEmpty() const;
 };

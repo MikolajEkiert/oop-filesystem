@@ -1,12 +1,12 @@
 #include "patterns/CommandHistory.h"
 
-void CommandHistory::push(Command* cmd) {
-    history.push_back(cmd);
+void CommandHistory::push(std::unique_ptr<Command> cmd) {
+    history.push_back(std::move(cmd));
 }
 
-Command* CommandHistory::pop() {
+std::unique_ptr<Command> CommandHistory::pop() {
     if (history.empty()) return nullptr;
-    Command* cmd = history.back();
+    auto cmd = std::move(history.back());
     history.pop_back();
     return cmd;
 }

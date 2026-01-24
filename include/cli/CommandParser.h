@@ -1,13 +1,14 @@
 #pragma once
 #include <string>
 #include <vector>
+#include <memory>
 #include "core/FileSystem.h"
 #include "patterns/Command.h"
 
 class CommandParser {
-    FileSystem* fs;
+    FileSystem& fs;
 
 public:
-    CommandParser(FileSystem* fs);
-    Command* parse(const std::string& input);
+    CommandParser(FileSystem& fs);
+    std::unique_ptr<Command> parse(const std::string& input);
 };

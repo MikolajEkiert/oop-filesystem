@@ -2,12 +2,13 @@
 #include <algorithm>
 #include <iostream>
 
-void SortBySizeStrategy::list(std::vector<FileSystemItem*> items) {
-    std::sort(items.begin(), items.end(), [](FileSystemItem* a, FileSystemItem* b) {
+void SortBySizeStrategy::list(const std::vector<FileSystemItem*>& items) const {
+    auto sortedItems = items;
+    std::sort(sortedItems.begin(), sortedItems.end(), [](FileSystemItem* a, FileSystemItem* b) {
         return a->getSize() < b->getSize();
     });
 
-    for (auto item : items) {
+    for (auto item : sortedItems) {
         item->print();
     }
 }
